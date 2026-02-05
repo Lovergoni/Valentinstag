@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valentinstag ❤️</title>
+  <style>
+    :root{
+      --bg1:#0b1026;
+      --bg2:#2b0b1d;
+      --card:#ffffff10;
+      --border:#ffffff22;
+      --text:#fff;
+      --muted:#ffffffb3;
+      --accent:#ff4d7d;
+      --accent2:#ff9fb7;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 20% 10%, #3b1b7a55 0%, transparent 60%),
+                  radial-gradient(900px 700px at 90% 20%, #ff4d7d33 0%, transparent 55%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+
+    /* floating hearts background */
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      background:var(--accent);
+      transform: rotate(45deg);
+      opacity:.7;
+      animation: floatUp linear infinite;
+      filter: drop-shadow(0 6px 10px #00000055);
+    }
+    .heart:before, .heart:after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px;
+      background:var(--accent);
+      border-radius:50%;
+    }
+    .heart:before{ left:-7px; top:0; }
+    .heart:after{ left:0; top:-7px; }
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) rotate(45deg); }
+      to{ transform: translateY(-20vh) rotate(45deg); }
+    }
+
+    .card{
+      width:min(720px, 92vw);
+      background:var(--card);
+      border:1px solid var(--border);
+      backdrop-filter: blur(10px);
+      border-radius:24px;
+      padding:26px 22px;
+      box-shadow: 0 20px 60px #00000055;
+      position:relative;
+      z-index:2;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border:1px solid var(--border);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:14px;
+      background:#ffffff10;
+    }
+    h1{
+      margin:14px 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing:.2px;
+      line-height:1.1;
+    }
+    p{
+      margin:0 0 14px;
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.5;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:14px;
+      margin-top:16px;
+    }
+    @media (max-width: 700px){
+      .grid{ grid-template-columns: 1fr; }
+    }
+
+    .box{
+      background:#ffffff0c;
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:14px;
+    }
+
+    .countdown{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .chip{
+      min-width: 92px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px solid var(--border);
+      background:#00000018;
+      text-align:center;
+    }
+    .chip b{
+      display:block;
+      font-size:22px;
+      color:var(--text);
+      margin-bottom:2px;
+    }
+    .chip span{
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    button{
+      border:none;
+      padding:12px 16px;
+      border-radius:16px;
+      font-size:16px;
+      cursor:pointer;
+      transition: transform .08s ease, filter .15s ease;
+      user-select:none;
+    }
+    button:active{ transform: scale(.98); }
+    .yes{
+      background: linear-gradient(135deg, var(--accent), #ff2f66);
+      color:white;
+      font-weight:700;
+    }
+    .no{
+      background:#ffffff15;
+      color:var(--muted);
+      border:1px solid var(--border);
+    }
+    .ghost{
+      background:transparent;
+      color:var(--accent2);
+      border:1px solid #ff9fb755;
+    }
+
+    .result{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      border:1px dashed #ff9fb777;
+      background:#ff4d7d10;
+      display:none;
+    }
+    .result strong{ color:#fff; }
+
+    .small{
+      margin-top:10px;
+      font-size:13px;
+      color:#ffffffa8;
+    }
+
+    details{
+      margin-top:8px;
+    }
+    details summary{
+      cursor:pointer;
+      color:var(--accent2);
+      font-weight:600;
+    }
+
+    .signature{
+      margin-top:14px;
+      color:#ffffffcc;
+      font-size:15px;
+    }
+  </style>
+</head>
+<body>
+  <!-- hearts created by JS -->
+
+  <main class="card">
+    <div class="badge">💌 Einladung • Valentinstag</div>
+
+    <!-- ANPASSEN: Namen/Text -->
+    <h1>Hey <span id="nameHer">[Ihr Name]</span> ❤️</h1>
+    <p>
+      Ich habe da einen Plan für den <b>Valentinstag</b>…<br />
+      Willst du mein Date sein? ✨
+    </p>
+
+    <div class="grid">
+      <section class="box">
+        <p style="margin-bottom:8px;"><b>Countdown bis zum Valentinstag</b></p>
+        <div class="countdown" aria-label="Countdown">
+          <div class="chip"><b id="d">--</b><span>Tage</span></div>
+          <div class="chip"><b id="h">--</b><span>Stunden</span></div>
+          <div class="chip"><b id="m">--</b><span>Minuten</span></div>
+          <div class="chip"><b id="s">--</b><span>Sekunden</span></div>
+        </div>
+
+        <div class="actions">
+          <button class="yes" id="btnYes">Ja 💖</button>
+          <button class="no" id="btnNo">Nein 🙈</button>
+          <button class="ghost" id="btnDetails">Details anzeigen</button>
+        </div>
+
+        <div class="result" id="result">
+          <p style="margin:0;">
+            <strong>Yay!</strong> Dann ist es offiziell 😍<br />
+            Ich freue mich auf dich. ❤️
+          </p>
+        </div>
+
+        <p class="small">PS: Der „Nein“-Button ist nur zur Deko 😄</p>
+      </section>
+
+      <aside class="box" id="detailsBox" style="display:none;">
+        <p style="margin-bottom:8px;"><b>Plan</b></p>
+        <!-- ANPASSEN: Details -->
+        <p style="margin:0 0 10px;">
+          📅 <b>Wann:</b> 14.02.2026, 19:00<br/>
+          📍 <b>Wo:</b> [Ort / Überraschung]<br/>
+          👗 <b>Dresscode:</b> [z.B. „schön & bequem“]<br/>
+          🎁 <b>Hinweis:</b> [z.B. „Lass dich überraschen“]
+        </p>
+
+        <details>
+          <summary>Warum ich das mache</summary>
+          <p style="margin-top:10px;">
+            Weil ich dich liebe / mag und den Tag mit dir verbringen will.
+            (Und weil ich ein bisschen nerdig-romantisch bin.) 💘
+          </p>
+        </details>
+
+        <div class="signature">
+          — <span id="nameMe">[Dein Name]</span>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    // ========= ANPASSEN =========
+    const HER_NAME = "[Ihr Name]";
+    const MY_NAME  = "[Dein Name]";
+
+    // Valentinstag 2026: 14. Februar 2026, 19:00 (Europa/Berlin)
+    // Hinweis: JS Date nutzt lokale Zeitzone des Geräts.
+    const TARGET = new Date(2026, 1, 14, 19, 0, 0); // Monat: 0=Jan, 1=Feb
+    // ============================
+
+    document.getElementById("nameHer").textContent = HER_NAME;
+    document.getElementById("nameMe").textContent = MY_NAME;
+
+    const dEl = document.getElementById("d");
+    const hEl = document.getElementById("h");
+    const mEl = document.getElementById("m");
+    const sEl = document.getElementById("s");
+
+    function pad(n){ return String(n).padStart(2, "0"); }
+
+    function tick(){
+      const now = new Date();
+      let diff = TARGET - now;
+
+      if(diff <= 0){
+        dEl.textContent = "00";
+        hEl.textContent = "00";
+        mEl.textContent = "00";
+        sEl.textContent = "00";
+        return;
+      }
+
+      const sec = Math.floor(diff / 1000);
+      const days = Math.floor(sec / (3600*24));
+      const hours = Math.floor((sec % (3600*24)) / 3600);
+      const mins = Math.floor((sec % 3600) / 60);
+      const secs = sec % 60;
+
+      dEl.textContent = pad(days);
+      hEl.textContent = pad(hours);
+      mEl.textContent = pad(mins);
+      sEl.textContent = pad(secs);
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Buttons
+    const result = document.getElementById("result");
+    const btnYes = document.getElementById("btnYes");
+    const btnNo = document.getElementById("btnNo");
+    const btnDetails = document.getElementById("btnDetails");
+    const detailsBox = document.getElementById("detailsBox");
+
+    btnYes.addEventListener("click", () => {
+      result.style.display = "block";
+      detailsBox.style.display = "block";
+      btnYes.textContent = "Ja gesagt! 💘";
+      btnYes.disabled = true;
+      btnNo.disabled = true;
+
+      // kleines Konfetti-light: neue Herzen
+      for(let i=0;i<18;i++) spawnHeart(true);
+    });
+
+    // Nein-Button weicht aus (mobile-friendly)
+    function moveNo(){
+      const card = document.querySelector(".card");
+      const rect = card.getBoundingClientRect();
+      const x = Math.random() * (rect.width - btnNo.offsetWidth - 20);
+      const y = Math.random() * 140; // bleibt im oberen Bereich
+      btnNo.style.position = "relative";
+      btnNo.style.left = (x - rect.width/4) + "px";
+      btnNo.style.top = y + "px";
+    }
+    btnNo.addEventListener("mouseenter", moveNo);
+    btnNo.addEventListener("click", moveNo);
+    btnNo.addEventListener("touchstart", (e)=>{ e.preventDefault(); moveNo(); }, {passive:false});
+
+    btnDetails.addEventListener("click", () => {
+      detailsBox.style.display = (detailsBox.style.display === "none") ? "block" : "none";
+    });
+
+    // Background hearts
+    function spawnHeart(burst=false){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const size = burst ? (10 + Math.random()*12) : (8 + Math.random()*14);
+      h.style.width = size + "px";
+      h.style.height = size + "px";
+
+      const left = Math.random()*100;
+      h.style.left = left + "vw";
+
+      const dur = burst ? (2 + Math.random()*2) : (6 + Math.random()*6);
+      h.style.animationDuration = dur + "s";
+
+      h.style.opacity = burst ? 0.9 : (0.35 + Math.random()*0.45);
+      document.body.appendChild(h);
+
+      // remove after animation
+      setTimeout(()=> h.remove(), dur*1000 + 500);
+    }
+
+    // steady hearts
+    for(let i=0;i<18;i++){
+      setTimeout(()=>spawnHeart(false), i*250);
+    }
+    setInterval(()=>spawnHeart(false), 700);
+  </script>
+</body>
+</html>
